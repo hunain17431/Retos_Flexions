@@ -1,0 +1,254 @@
+:root {
+    --bg-color: #ecf0f1;
+    --primary-color: #0984e3;
+    --primary-hover: #74b9ff;
+    --text-dark: #2c3e50;
+    --text-muted: #7f8c8d;
+    --card-bg: #ffffff;
+    --success-color: #00b894;
+    --danger-color: #d63031;
+    --border-radius: 16px;
+    --shadow: 0 10px 25px rgba(9, 132, 227, 0.15);
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.date-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.goal-card .card-label,
+.input-card .card-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.goal-number-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-number {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+input[type="number"] {
+    width: 80px;
+    padding: 12px;
+    border: 2px solid #dfe6e9;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    text-align: center;
+    font-family: var(--font-family);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: var(--primary-color);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: background-color 0.3s, transform 0.1s;
+    flex-grow: 1;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#motivation-message {
+    margin-top: 15px;
+    color: var(--success-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.history-section {
+    margin-top: 40px;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    padding: 0 15px 10px 15px;
+    border-bottom: 2px solid #dfe6e9;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.table-header span:first-child {
+    text-align: left;
+}
+
+#history-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    padding: 15px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    animation: fadeIn 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+.history-item .date {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.history-item.completed .status {
+    color: var(--success-color);
+}
+
+.history-item.missed .status {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered animation delay for list items */
+/* handled via JS or keeping it simple for now */
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .big-number {
+        font-size: 3.5rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .history-item,
+    .table-header {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto Diario de Flexiones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <p id="current-date" class="date-text">Cargando fecha...</p>
+            <h1>Reto de Flexiones</h1>
+        </header>
+
+        <main>
+            <div class="card goal-card">
+                <p class="card-label">Tu meta para hoy</p>
+                <div class="goal-number-container">
+                    <span id="target-number" class="big-number">--</span>
+                    <span class="unit">flexiones</span>
+                </div>
+            </div>
+
+            <div class="card input-card" id="input-section">
+                <p class="card-label">¿Cuántas hiciste?</p>
+                <div class="input-group">
+                    <input type="number" id="pushups-input" placeholder="0" min="0">
+                    <button id="save-btn">Guardar Progreso</button>
+                </div>
+                <div id="motivation-message" class="hidden">
+                    <span class="emoji">🎉</span> ¡Bien hecho! Meta cumplida.
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h2>Historial</h2>
+                <div class="table-header">
+                    <span>Fecha</span>
+                    <span>Meta</span>
+                    <span>Hechas</span>
+                    <span>Estado</span>
+                </div>
+                <!-- History list will be populated by JS -->
+                <ul id="history-list">
+                    <!-- Example item:
+                    <li class="history-item completed">
+                        <span class="date">27 Oct</span>
+                        <span class="target">10</span>
+                        <span class="done">12</span>
+                        <span class="status">✅</span>
+                    </li>
+                    -->
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
